@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-neutral-100 font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-light;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.06];
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-white/[0.06] rounded-2xl;
+  }
+
+  .neumorph {
+    background: #151515;
+    box-shadow: 8px 8px 16px #050505, -8px -8px 16px #1a1a1a;
+  }
+
+  .neumorph-inset {
+    background: #151515;
+    box-shadow: inset 6px 6px 12px #050505, inset -6px -6px 12px #1a1a1a;
+  }
+
+  .neumorph-sm {
+    background: #151515;
+    box-shadow: 4px 4px 8px #050505, -4px -4px 8px #1a1a1a;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-400 via-accent-500 to-accent-600 bg-clip-text text-transparent;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      #151515 0%,
+      #1f1f1f 50%,
+      #151515 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .scan-gradient {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(225, 29, 42, 0.4) 45%,
+      rgba(225, 29, 42, 0.8) 50%,
+      rgba(225, 29, 42, 0.4) 55%,
+      transparent 100%
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
